@@ -1,0 +1,25 @@
+name: sub_store_script_fix
+title: Sub-Store Script Fix
+description: Fix a Sub-Store operator script that leaves nodes at unknown region, when a rename or GeoIP lookup silently fails.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-11347487-ce66-4dcf-a404-86296bdbc6d2
+  - message:assistant-msg-cef3bc38-7938-43ad-ba45-568c8771af87
+  - message:38841506-c882-4ee9-ba81-16efc4098f1d
+  - message:assistant-msg-34aeb8bc-8961-4165-8235-ff934f49d82f
+  - message:da449246-1e9b-473f-b806-f6f4244c3436
+  - message:9cd830bc-f3e9-4244-84aa-e95b75f13dbe
+  - muse.skill_search queries 'Sub-Store proxy script operator GeoIP' and 'proxy node rename script debugging' (no Sub-Store skill; only loon_config_review, which covers Loon .lcf files)
+  measurement:
+    proxy_metric_id: sub_store_script_followups
+    success_criterion: Within 30 days, a Sub-Store operator script task following this skill ships with per-lookup logging and a verified HTTP call shape, and a reported unknown-region fallback is diagnosed from its log on the first reply rather than by a second guessed rewrite.
+    window_days: 30
+  needs_review: false
+  rationale: 'WHAT: On 2026-11-02 the assistant twice delivered a Sub-Store GeoIP rename fix that left nodes at UN, and the user reported it had no effect (message:38841506-c882-4ee9-ba81-16efc4098f1d). The first version called the HTTP helper with a plain string URL and the second tried fetch first, both admitted as untested in the user environment, and both swallowed lookup failures back to UN, so the failure was invisible. Only after the user supplied a working AI rename script did the assistant identify the verified shape, an object parameter call returning statusCode and body, add per-lookup logging, and ship a version the user confirmed as working (messages da449246 and 9cd830bc). WHY: The fix teaches the exact countermeasure that would have changed the outcome, verify the call shape against a working script in the same environment, log every lookup, and never silently fall back to UN. It is distinct from loon_config_review, which covers Loon .lcf files, and skill_search found no Sub-Store skill. Rejected: the deterministic repeated-handoff-suppression candidates target objective-loop prompts and trigger policies, which this loop cannot publish; cron runs show 0 failures and the 4 terminal tool failures are singleton browser_open and exec failures with no repeated shape; consolidation is not due with only 2 active learned skills and 1 already retired, and no recovered note awaits review.'
+  review_after: 2026-12-03T01:23:27.778621+00:00
+  reviewed_at: 2026-11-03T01:23:27.778621+00:00
+  run_id: sirun_37c2b6e5f36d4641afb605d5ad42631b

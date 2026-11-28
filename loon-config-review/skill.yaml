@@ -1,0 +1,20 @@
+name: loon_config_review
+title: Loon Config Review
+description: Review and clean a Loon proxy configuration file, diagnose a policy group selection that will not stick or a setting that reappears after deletion, and deliver tested nodes in Loon native format, when the user shares a .lcf file, reports misrouted traffic, or asks for nodes to import into Loon.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - skill_inventory:loon_config_review@60d1d01ce6532bf3e6f350b1fbf9cd6c3d9a2a0174cb1145016f085343064773
+  - chunk_handoff in this run documenting the 2026-11-23 Loon dns-server reappearance and the two wrong diagnoses in succession
+  measurement:
+    proxy_metric_id: loon_config_review_followups
+    success_criterion: Within 30 days, a setting that reappears after deletion is diagnosed from an exported-versus-edited diff on the first reply without repeating a diagnosis the user already reported as wrong.
+    window_days: 30
+  needs_review: false
+  rationale: On 2026-11-23 the user reported dns-server = system still present in Loon after manual deletion and after turning off the include-system-DNS option, and the assistant gave two wrong diagnoses in succession and admitted the misdiagnosis while the setting was still present. The published loon_config_review skill covers a selection that will not stick but says nothing about a line that reappears after deletion or about overwrite sources such as a plugin or a remote subscription. The new section teaches the exact countermeasure, with the cause kept qualified as unproven. Other signals in the window were checked and rejected as single-instance, already recorded in MEMORY, user-declined, out of scope, or without retrievable detail or repeated shape.
+  review_after: 2026-12-24T01:48:09.700768+00:00
+  reviewed_at: 2026-11-24T01:48:09.700768+00:00
+  run_id: sirun_db6e308c828a4ab3a85ce993936d0ffd

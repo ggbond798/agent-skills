@@ -1,0 +1,5 @@
+name: work_mode_playbooks
+title: 十种工作模式
+description: 用户自定的十种工作要领，按用户话里的意图默默启用、不用报编号也不宣布：交到底执行、可信答案三分法、反方挑毛病、初稿打分提档、查到能做决定、能卖的产品、砍每周重复活、目标倒推到今天、失败预演避坑、四立场审计划。
+category: Work and knowledge
+include_in_prompt: true

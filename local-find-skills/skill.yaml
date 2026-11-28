@@ -1,0 +1,25 @@
+name: local_find_skills
+title: Local find skills
+description: Helps users discover and install agent skills when they ask "how do I do X", "find a skill for X", "is there a skill that can...", or express interest in extending capabilities. Searches the open agent skills ecosystem (skills.sh) and installs matches as workspace skills.
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: false
+  evidence_handles:
+  - ~/workspace/custom-skills/local-find-skills/SKILL.md
+  - skill_inventory:local_find_skills@c247c466c8a5f107df99819723356f75d7d9395931e5f3c647af15776cdefcee
+  - ~/workspace/skills/find-skills/SKILL.md
+  - muse.skill_search query 'find-skills' this run (no match for the on-disk file)
+  - muse.skill_search query 'skill_creator' this run (no matches)
+  measurement:
+    proxy_metric_id: skill_install_discoverability
+    success_criterion: Every skill installed by following this skill inside the window is returned by `muse.skill_search` for its own name in the same session, and no new orphan skill directories appear under `~/workspace/skills/`.
+    window_days: 30
+  rationale: 'The managed skill local_find_skills instructs installs to ~/workspace/skills/<skill-name>/, but muse.skill_search only indexes /opt/muse/skills and ~/workspace/custom-skills (per its tool description). Live check this run: ~/workspace/skills/find-skills/SKILL.md exists on disk, yet a muse.skill_search query for ''find-skills'' returns no such skill, only local_find_skills itself. So any install following this skill lands undiscoverable, contradicting the skill''s own promise (''install them where muse.skill_search can find them'') and its verify step. The same file also references a nonexistent `skill_creator` skill (muse.skill_search for ''skill_creator'' returned no matches) and its ## Available connectors section is leftover recovered-notes boilerplate rather than the template form. Rejected hypotheses: the 5 deterministic candidates (goals_bookkeeping/memory recurring failures; shopping/memory/alignment handoff suppression) target objective-loop prompts and trigger policies, which this loop cannot publish (system prompts and policies are out of scope; only managed documents). The 11 terminal tool failures are the already-diagnosed 403 video_not_available probes from the region restriction (deliberate, user-prompted; restriction lifted 2026-10-20 per memory) plus singleton browser_open/exec failures with no repeated shape; cron runs show 0 failures. No consolidation needed (2 learned files, one already retired).'
+  review_after: 2026-11-20T04:45:55.810460+00:00
+  reviewed_at: 2026-10-21T04:45:55.810460+00:00
+  run_id: sirun_e888b84ab1d145a8aabfe85e8fa44cf8
+  status: active
